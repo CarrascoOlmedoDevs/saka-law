@@ -95,6 +95,33 @@ Each AI-originated discovery records a **feedback channel** (which part of the t
 - **Proxy for $L$:** inverse of the summed median phase-transition durations, replacing "inverse of median time from IND filing to approval".
 - Item 16 (regulatory route, AI-involved vs conventional programmes) applies unchanged to these estimands.
 
+## 19. P4: measurable window, calibrated threshold and same-suite rule
+
+**Motivation (22 Dec 2026):** preparation of the P4 preregistration.
+
+**Problem:**
+
+- The METR time-horizons page cited as the source [16] states since 8 September 2026 that it is no longer actively updated. METR published a new combined suite (TH1.1 + TH2) on 20 November 2026, with no stated commitment to keep updating it.
+- At the current trend (doubling time 3.61 months), horizons pass the reliable range of that suite (53% of its longest task, about 107 hours) around April 2027. A window ending in 2031 cannot be measured with it.
+- "90% interval of the ratio below 1" alone gives a false positive in 5% to 44% of simulations without real acceleration, depending on noise, number of models and variation between regimes or suites.
+- "Non-software components of $A$ keep rising" names no series and no minimum rise.
+
+**Change:**
+
+- **Window:** models released from 1 January 2027 to 31 December 2028; one evaluation, with data available on 30 June 2029.
+- **Statistic:** ratio of the doubling time in the window to the doubling time in the baseline, from frontier models measured on the **same task suite**. If a new suite is published, the baseline is re-estimated on it with the same rule.
+- **Supports P4:** ratio at or below 0.60 and upper bound of the 90% interval below 1.
+- **Suggestive, not conclusive:** ratio above 0.60 and up to 0.75, with the upper bound below 1.
+- **Does not support P4:** any other evaluable result.
+- **Not evaluable:** measurement conditions not met. Reported, and counted neither as success nor as failure.
+- **Second condition removed from the decision:** the non-software components of $A$ are reported separately. The Epoch Capabilities Index frontier is also reported, without deciding P4 (item 17).
+
+**Operating characteristics (two-year window, threshold 0.60, range over 12 simulated scenarios):** false positives 0–5%; power 72–100% if the doubling time halves, 1–37% if it falls by 33%, 0–24% if it falls by 25%. Failing P4 is therefore not evidence of no acceleration.
+
+**Limits:** 12 baseline models; noise correlation and between-suite variation are assumptions; per-model measurement error is not simulated. A pass does not by itself show recursion, since rising investment could produce it.
+
+**Conflict of interest:** drafted with Claude (Anthropic); several models in the series are from Anthropic. The rule was accepted by the author on 22 December 2026; no independent review yet.
+
 ---
 
 ## Open items

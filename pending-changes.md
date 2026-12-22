@@ -109,18 +109,24 @@ Each AI-originated discovery records a **feedback channel** (which part of the t
 **Change:**
 
 - **Window:** models released from 1 January 2027 to 31 December 2028; one evaluation, with data available on 30 June 2029.
-- **Statistic:** ratio of the doubling time in the window to the doubling time in the baseline, from frontier models measured on the **same task suite**. If a new suite is published, the baseline is re-estimated on it with the same rule.
-- **Supports P4:** ratio at or below 0.60 and upper bound of the 90% interval below 1.
-- **Suggestive, not conclusive:** ratio above 0.60 and up to 0.75, with the upper bound below 1.
+- **Statistic:** ratio of the doubling time in the window to the doubling time in the baseline, from frontier models measured on the **same task suite**. The baseline is re-estimated if the suite changes (see substitution below).
+- **Supports P4:** ratio at or below 0.55 and upper bound of the 90% interval below 1.
+- **Suggestive, not conclusive:** ratio above 0.55 and up to 0.75, with the upper bound below 1.
 - **Does not support P4:** any other evaluable result.
 - **Not evaluable:** measurement conditions not met. Reported, and counted neither as success nor as failure.
 - **Second condition removed from the decision:** the non-software components of $A$ are reported separately. The Epoch Capabilities Index frontier is also reported, without deciding P4 (item 17).
 
-**Operating characteristics (two-year window, threshold 0.60, range over 12 simulated scenarios):** false positives 0–5%; power 72–100% if the doubling time halves, 1–37% if it falls by 33%, 0–24% if it falls by 25%. Failing P4 is therefore not evidence of no acceleration.
+- **Effect used for power:** a 50% shorter doubling time, that is, a doubled growth rate. It is a judgement about relevance, not chosen for its power.
+- **Suite substitution:** use the METR suite that meets the measurement conditions and has most frontier models in the window (ties: most recent). Suites are never chained and METR is not replaced by another index. If none qualifies, P4 is not evaluable.
+- **Descriptive indicator, time to instrument saturation:** days from a suite's publication to the release of the first frontier model whose 50% horizon exceeds 53% of its longest task (TH1.1: 68 days). It cannot count in favour of P4.
 
-**Limits:** 12 baseline models; noise correlation and between-suite variation are assumptions; per-model measurement error is not simulated. A pass does not by itself show recursion, since rising investment could produce it.
+**Operating characteristics (two-year window, threshold 0.55, METR measurement error included, 100,000 simulations per scenario):** with between-regime drift up to 0.15 (log sd), false positives 0–4%; power 61–67% if the doubling time halves, 18–29% if it falls by 33%, 8–19% if it falls by 25%. In a stress test with drift 0.30, false positives reach 8.5%, above the 5% target. Failing P4 is therefore not evidence of no acceleration.
 
-**Conflict of interest:** drafted with Claude (Anthropic); several models in the series are from Anthropic. The rule was accepted by the author on 22 December 2026; no independent review yet.
+**Threshold history:** 0.60 was accepted first, on simulations without measurement error. A second implementation that added it gave up to 7% false positives (12% in the stress test), and the threshold was changed to 0.55 on the same day, before freezing.
+
+**Limits:** 12 baseline models; noise correlation and between-suite variation are assumptions; measurement error in the future window is assumed equal to that of the baseline. A pass does not by itself show recursion, since rising investment could produce it.
+
+**Conflict of interest:** drafted with Claude (Anthropic); several models in the series are from Anthropic. The rule was accepted by the author on 22 December 2026; no independent review yet: both simulation programs were written by Claude.
 
 ---
 

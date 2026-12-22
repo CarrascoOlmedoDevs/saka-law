@@ -5,6 +5,7 @@
 - `p4-preregistration-draft.json`: the decision rule, in machine-readable form, with file hashes.
 - `P4-borrador.md`: explanation of the rule and its limits (Spanish).
 - `p4_analysis.py`: baseline, suite ceiling, false-positive rate and power. Needs only numpy; writes `p4_results.json`.
+- `p4_crosscheck.py`: second implementation, with METR measurement error (100,000 simulations per scenario, about two minutes); writes `p4_crosscheck.json`. It sets the 0.55 threshold.
 - `data/`: source data, unmodified.
 
 The method change is item 19 of [`pending-changes.md`](../../pending-changes.md).

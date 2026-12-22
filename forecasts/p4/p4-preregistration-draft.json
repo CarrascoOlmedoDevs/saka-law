@@ -26,13 +26,13 @@
  "statistic": "ratio = doubling time in window / doubling time in baseline; OLS of log2(horizon) on release date, frontier models only",
  "interval": "90% two-sided, delta method on log ratio with OLS standard errors (z = 1.645)",
  "decision": {
-  "supports": "ratio <= 0.60 and upper 90% bound < 1",
-  "suggestive": "0.60 < ratio <= 0.75 and upper 90% bound < 1",
+  "supports": "ratio <= 0.55 and upper 90% bound < 1",
+  "suggestive": "0.55 < ratio <= 0.75 and upper 90% bound < 1",
   "does_not_support": "any other evaluable result",
   "not_evaluable": "measurement conditions not met; reported, counted neither as success nor failure"
  },
  "measurement_conditions": {
-  "same_suite": "baseline and window measured on one task suite; if a new suite is published, the baseline is re-estimated on it with this rule",
+  "same_suite": "baseline and window measured on one task suite; see suite_substitution",
   "min_frontier_models": {
    "baseline": 5,
    "window": 5
@@ -46,54 +46,89 @@
  },
  "reported_not_decisive": [
   "Epoch Capabilities Index frontier slope",
-  "non-software components of A"
+  "non-software components of A",
+  "time to instrument saturation: days from suite publication to release of the first frontier model whose 50% horizon exceeds 53% of the longest task (TH1.1: 68 days)"
  ],
- "operating_characteristics": [
-  {
-   "window_y": 2,
-   "threshold": 0.75,
-   "pass_probability_by_true_ratio": {
+ "operating_characteristics": {
+  "source": "p4_crosscheck.json",
+  "sims_per_scenario": 100000,
+  "window_y": 2,
+  "threshold": 0.55,
+  "pass_probability_by_true_ratio": {
+   "original_no_task_error": {
     "1.0": [
      0.0,
-     0.1811
+     0.02777
     ],
     "0.75": [
-     0.493,
-     0.50665
+     0.0,
+     0.16294
     ],
     "0.67": [
-     0.6438,
-     0.99485
+     3e-05,
+     0.26387
     ],
     "0.5": [
-     0.9035,
-     1.0
+     0.62448,
+     0.98952
     ]
-   }
-  },
-  {
-   "window_y": 2,
-   "threshold": 0.6,
-   "pass_probability_by_true_ratio": {
+   },
+   "task_error_drift_0": {
     "1.0": [
-     0.0,
-     0.05325
+     0.00343,
+     0.03076
     ],
     "0.75": [
-     0.0,
-     0.23865
+     0.07735,
+     0.1624
     ],
     "0.67": [
-     0.0092,
-     0.3664
+     0.18233,
+     0.26475
     ],
     "0.5": [
-     0.71885,
-     0.99995
+     0.62069,
+     0.67087
+    ]
+   },
+   "task_error_drift_0.15": {
+    "1.0": [
+     0.01213,
+     0.04413
+    ],
+    "0.75": [
+     0.12195,
+     0.18762
+    ],
+    "0.67": [
+     0.22686,
+     0.28716
+    ],
+    "0.5": [
+     0.60706,
+     0.64368
+    ]
+   },
+   "task_error_drift_0.30": {
+    "1.0": [
+     0.05376,
+     0.08509
+    ],
+    "0.75": [
+     0.20078,
+     0.2373
+    ],
+    "0.67": [
+     0.29716,
+     0.32696
+    ],
+    "0.5": [
+     0.58527,
+     0.6026
     ]
    }
   }
- ],
+ },
  "suite_ceiling": {
   "longest_task_min": 12000.0,
   "usable_min": 6400.0,
@@ -104,14 +139,31 @@
  "sha256": {
   "p4_analysis.py": "314d9b9a855d530ec7bb7da767a7cd96fa6d46c2be4b2c6c08e4ad835c5c7002",
   "p4_results.json": "aa570ec33d491a568fec9d740dd38ec72a9bd95dbecf34ebbe1b36ff552391d4",
+  "p4_crosscheck.py": "9d72f535001516a71a93a7155925a70935eb4d964702acb8ca360f5a0f66fba9",
+  "p4_crosscheck.json": "22218129eff7a56e633d5319323ba085a2980e0c6afee12bcbf2ca4221d37388",
   "data/epoch_eci_2026-12-22.csv": "ac7c1c8abca2441997cbec54c45f9b8dd6a2eb64a0e938dbfefc55f453ecb945",
   "data/metr_q4_2026_by_suite.json": "8ab0f87259466b97cccd282a7ab6381b8300d8de4aa9e2ba6bd28912894f36c9",
   "data/metr_q4_2026_combined.json": "5459fa3b2c1e2e07f850458545f5b749f3bd3dd2353958e32c284c89ce628173"
  },
  "decisions": {
   "date": "2026-12-22",
-  "threshold": 0.6,
+  "threshold": 0.55,
+  "previous_threshold": "0.60, changed the same day after adding METR measurement error, before freezing",
   "window": "2027-2028",
   "second_condition": "removed from the decision, reported separately"
- }
+ },
+ "target_version": "0.4.0",
+ "requirements": {
+  "max_false_positive": 0.05,
+  "min_power": 0.5,
+  "effect_for_power": "true ratio 0.50 (growth rate doubles)",
+  "scope": "between-regime drift up to 0.15 (log sd), METR task-sampling error included",
+  "exceeded_in": "drift 0.30 stress test: false positives up to 0.085"
+ },
+ "suite_substitution": [
+  "use the METR suite that meets the measurement conditions and has most frontier models in the window; ties: most recent",
+  "re-estimate the baseline on that suite with models released before 2027-01-01",
+  "never chain suites or replace METR with another index",
+  "no suite qualifies: not evaluable"
+ ]
 }
